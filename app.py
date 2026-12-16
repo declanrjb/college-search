@@ -43,7 +43,7 @@ def search_directory(query):
 
 def search_directory_ui(query):
     temp = search_directory(query)
-    return temp[['UNITID', 'INSTNM', 'STABBR']].to_dict(orient='records')
+    return temp[['UNITID', 'INSTNM', 'STABBR']].drop_duplicates().to_dict(orient='records')
 
 def param_string(parameters):
     string = ''
@@ -188,13 +188,22 @@ def retrieve_propublica_summary(unitid):
 
 def retrieve_top_officers(unitid):
     curr_college = directory[directory['UNITID'].apply(lambda x: x == unitid)].reset_index(drop=True)
+    print(curr_college)
     ein = curr_college['EIN'][0]
+    print(ein)
 
     url = f'https://projects.propublica.org/nonprofits/organizations/{ein}'
 
     print(url)
+    
+    r = requests.get(url)
+    
+    print(r.status_code)
 
-    soup = BeautifulSoup(requests.get(url).text)
+    soup = BeautifulSoup(r.text)
+    
+    tables = soup.select('table')
+    print(f'{len(tables)} tables found')
 
     table = soup.select('.employees')
     df = pd.read_html(StringIO(str(table)))[0]

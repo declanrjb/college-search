@@ -3,8 +3,8 @@ import {TreemapController, TreemapElement} from 'chartjs-chart-treemap';
 
 Chart.register(TreemapController, TreemapElement);
 
-// var request_stem = 'http://127.0.0.1:5000'
-var request_stem = 'https://college-search.onrender.com'
+// var request_stem = 'https://college-search.onrender.com'
+var request_stem = 'http://127.0.0.1:5000'
 var chart_types = {
     'propublica': 'bar',
     'admissions': 'line',
@@ -14,8 +14,6 @@ var chart_types = {
 var colors = ['#6184d8', '#ff6663', '#fce694', '#0beabd', '#e3b505', '#1f487e', '#000000', '#8d0801']
 
 function loadSection(unitid, section) {
-
-    console.log(section)
 
     $('#' + section).children('.chart-wrapper').children('.chart').each(function() {
         var curr_chart = Chart.getChart(this)
@@ -44,8 +42,6 @@ function loadSection(unitid, section) {
     
         $.get(query, 
             function(data) {
-
-                console.log(data)
 
                 $(dataHolderId).html(data['data']);
                 // make charts
@@ -613,12 +609,18 @@ $(function() {
     $('.college-search-input').attr('college', 'Butler University (IN)')
 
     loadSection($('.college-search-input').attr('unitid'), 'crime')
+    loadSection($('.college-search-input').attr('unitid'), 'discipline')
+    loadSection($('.college-search-input').attr('unitid'), 'hate')
+    loadSection($('.college-search-input').attr('unitid'), 'admissions')
+    loadSection($('.college-search-input').attr('unitid'), 'enrollment')
+    loadSection($('.college-search-input').attr('unitid'), 'demographics')
+    loadSection($('.college-search-input').attr('unitid'), 'propublica')
     loadBlurb($('.college-search-input').attr('unitid'))
 
     /* set open and close states initially */
-    $('.subsection[open="false"] .data-holder').css('display', 'none')
-    $('.subsection[open="false"] .chart-wrapper').css('display', 'none')
-    $('.subsection[open="false"] .download-row').css('display', 'none')
+    // $('.subsection[open="false"] .data-holder').css('display', 'none')
+    // $('.subsection[open="false"] .chart-wrapper').css('display', 'none')
+    // $('.subsection[open="false"] .download-row').css('display', 'none')
     $('.subsection[open="false"] #subsec-arrow').attr('class', 'fa-solid fa-caret-right')
 
     $('.subsection[open="true"] .data-holder').css('display', 'block')
@@ -630,17 +632,13 @@ $(function() {
     $('.subsection-header').on('click', function(e) {
         if (e.currentTarget.parentElement.getAttribute('open') == 'false') {
             $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'block')
-            // $(e.currentTarget.parentElement).children('.chart-wrapper').css('display', 'block')
-            // $(e.currentTarget.parentElement).children('.download-row').css('display', 'block')
 
             e.currentTarget.parentElement.setAttribute('open', 'true')
             $(e.currentTarget).children('.subsection-title').children('#subsec-arrow').attr('class', 'fa-solid fa-caret-down')
 
             loadSection($('.college-search-input').attr('unitid'), e.currentTarget.parentElement.getAttribute('id'))
         } else {
-            $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'none')
-            // $(e.currentTarget.parentElement).children('.chart-wrapper').css('display', 'none')
-            // $(e.currentTarget.parentElement).children('.download-row').css('display', 'none')
+            // $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'none')
             e.currentTarget.parentElement.setAttribute('open', 'false')
             $(e.currentTarget).children('.subsection-title').children('#subsec-arrow').attr('class', 'fa-solid fa-caret-right')
 

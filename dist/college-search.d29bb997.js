@@ -719,8 +719,8 @@ var _auto = require("chart.js/auto");
 var _autoDefault = parcelHelpers.interopDefault(_auto);
 var _chartjsChartTreemap = require("chartjs-chart-treemap");
 (0, _autoDefault.default).register((0, _chartjsChartTreemap.TreemapController), (0, _chartjsChartTreemap.TreemapElement));
-var request_stem = 'http://127.0.0.1:5000';
 // var request_stem = 'https://college-search.onrender.com'
+var request_stem = 'http://127.0.0.1:5000';
 var chart_types = {
     'propublica': 'bar',
     'admissions': 'line',
@@ -737,7 +737,6 @@ var colors = [
     '#8d0801'
 ];
 function loadSection(unitid, section) {
-    console.log(section);
     $('#' + section).children('.chart-wrapper').children('.chart').each(function() {
         var curr_chart = (0, _autoDefault.default).getChart(this);
         if (curr_chart) curr_chart.destroy();
@@ -753,7 +752,6 @@ function loadSection(unitid, section) {
         $(dataHolderId).empty();
         var query = request_stem + '/' + section + '?unitid=' + unitid;
         $.get(query, function(data) {
-            console.log(data);
             $(dataHolderId).html(data['data']);
             // make charts
             var chart_data = data['charts']['data'];
@@ -1158,13 +1156,19 @@ function generateCompletions() {
     });
 }
 $(function() {
-    /* set starting values */ $('.college-search-input').attr('unitid', 204501);
-    $('.college-search-input').attr('college', 'Oberlin College (OH)');
+    /* set starting values */ $('.college-search-input').attr('unitid', 150163);
+    $('.college-search-input').attr('college', 'Butler University (IN)');
     loadSection($('.college-search-input').attr('unitid'), 'crime');
+    loadSection($('.college-search-input').attr('unitid'), 'discipline');
+    loadSection($('.college-search-input').attr('unitid'), 'hate');
+    loadSection($('.college-search-input').attr('unitid'), 'admissions');
+    loadSection($('.college-search-input').attr('unitid'), 'enrollment');
+    loadSection($('.college-search-input').attr('unitid'), 'demographics');
+    loadSection($('.college-search-input').attr('unitid'), 'propublica');
     loadBlurb($('.college-search-input').attr('unitid'));
-    /* set open and close states initially */ $('.subsection[open="false"] .data-holder').css('display', 'none');
-    $('.subsection[open="false"] .chart-wrapper').css('display', 'none');
-    $('.subsection[open="false"] .download-row').css('display', 'none');
+    /* set open and close states initially */ // $('.subsection[open="false"] .data-holder').css('display', 'none')
+    // $('.subsection[open="false"] .chart-wrapper').css('display', 'none')
+    // $('.subsection[open="false"] .download-row').css('display', 'none')
     $('.subsection[open="false"] #subsec-arrow').attr('class', 'fa-solid fa-caret-right');
     $('.subsection[open="true"] .data-holder').css('display', 'block');
     $('.subsection[open="true"] .chart-wrapper').css('display', 'block');
@@ -1173,15 +1177,11 @@ $(function() {
     /* set up open and close click function */ $('.subsection-header').on('click', function(e) {
         if (e.currentTarget.parentElement.getAttribute('open') == 'false') {
             $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'block');
-            // $(e.currentTarget.parentElement).children('.chart-wrapper').css('display', 'block')
-            // $(e.currentTarget.parentElement).children('.download-row').css('display', 'block')
             e.currentTarget.parentElement.setAttribute('open', 'true');
             $(e.currentTarget).children('.subsection-title').children('#subsec-arrow').attr('class', 'fa-solid fa-caret-down');
             loadSection($('.college-search-input').attr('unitid'), e.currentTarget.parentElement.getAttribute('id'));
         } else {
-            $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'none');
-            // $(e.currentTarget.parentElement).children('.chart-wrapper').css('display', 'none')
-            // $(e.currentTarget.parentElement).children('.download-row').css('display', 'none')
+            // $(e.currentTarget.parentElement).children(':not(.subsection-header)').css('display', 'none')
             e.currentTarget.parentElement.setAttribute('open', 'false');
             $(e.currentTarget).children('.subsection-title').children('#subsec-arrow').attr('class', 'fa-solid fa-caret-right');
             // clear current charts
